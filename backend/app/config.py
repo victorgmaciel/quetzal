@@ -12,6 +12,10 @@ if not OPENAI_API_KEY:
 # Embedding settings
 EMBEDDING_MODEL = "text-embedding-3-small"
 
+# ChromaDB settings
+UPLOAD_DIR = "data/uploads"
+CHROMA_DIR = "chroma_db"
+
 # Chunking settings
 CHUNK_SIZE = 500
 CHUNK_OVERLAP = 75
