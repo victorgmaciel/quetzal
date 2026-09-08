@@ -1,0 +1,45 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: quetzal
+      POSTGRES_PASSWORD: quetzal
+      POSTGRES_DB: quetzal
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U quetzal"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      DATABASE_URL: postgresql://quetzal:quetzal@postgres:5432/quetzal
+      ALLOWED_ORIGINS: http://localhost:3000
+      PORT: 8080
+    ports:
+      - "8000:8080"
+    volumes:
+      - chroma_data:/app/chroma_db
+      - uploads_data:/app/data/uploads
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:8000
+    depends_on:
+      - backend
+    ports:
+      - "3000:8080"
+
+volumes:
+  postgres_data:
+  chroma_data:
+  uploads_data:

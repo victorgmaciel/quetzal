@@ -5,3 +5,6 @@ openai
 pypdf
 python-dotenv
 tiktoken
+sqlalchemy
+psycopg2-binary
+python-multipart

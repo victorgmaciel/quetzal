@@ -26,7 +26,7 @@ def generate_answer(question: str, matches: List[str], sources: List[Dict]) -> s
     context = build_context(matches, sources)
 
     system_prompt = (
-        "You are a helpful course assistant. Answer the user's question using ONLY "
+        "You are a helpful document assistant. Answer the user's question using ONLY "
         "the provided source excerpts below. If the answer isn't in the sources, say so "
         "clearly rather than guessing. When you use information from a source, cite it "
         "inline using its bracket label, e.g. [Source 1]."
